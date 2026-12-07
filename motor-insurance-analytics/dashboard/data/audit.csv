@@ -1,0 +1,7 @@
+rule,rows_before,removed
+duplicate policy-year,354140,0
+"exposure outside (0, 1] year",354140,49
+non-positive premium / negative loss,354091,0
+driver age outside 18-100,354091,0
+loss without a claim,354091,0
+licence age missing or > age,354091,2
