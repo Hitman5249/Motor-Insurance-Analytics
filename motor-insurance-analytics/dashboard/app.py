@@ -1,9 +1,12 @@
 # Motor Pricing Monitor · reads the small files exported by the notebook (no Spark needed)
 import json, pandas as pd, plotly.express as px, streamlit as st
+from pathlib import Path
+
+DATA = Path(__file__).parent / "data"  # works from any folder, e.g. Streamlit Cloud runs from the repo root
 
 st.set_page_config("Motor Pricing Monitor", layout="wide")
-data = {n: pd.read_csv(f"data/book.json") for n in ("kpi", "rating", "validation", "deciles", "audit", "mapreduce", "rules")}
-book = json.load(open("data/book.json"))
+data = {n: pd.read_csv(DATA / f"{n}.csv") for n in ("kpi", "rating", "validation", "deciles", "audit", "mapreduce", "rules")}
+book = json.load(open(DATA / "book.json"))
 kpi, rating = data["kpi"], data["rating"]
 TEAL, GREY, RED = "#0E7C86", "#B8C4C8", "#C0392B"
 NAMES = {"age_band": "Driver age", "area": "Area", "bonus": "No-claim bonus", "cover": "Cover type",
