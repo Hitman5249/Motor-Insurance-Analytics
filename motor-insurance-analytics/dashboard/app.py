@@ -2,7 +2,7 @@
 import json, pandas as pd, plotly.express as px, streamlit as st
 
 st.set_page_config("Motor Pricing Monitor", layout="wide")
-data = {n: pd.read_csv(f"data/{n}.csv") for n in ("kpi", "rating", "validation", "deciles", "audit", "mapreduce", "rules")}
+data = {n: pd.read_csv(f"data/book.json") for n in ("kpi", "rating", "validation", "deciles", "audit", "mapreduce", "rules")}
 book = json.load(open("data/book.json"))
 kpi, rating = data["kpi"], data["rating"]
 TEAL, GREY, RED = "#0E7C86", "#B8C4C8", "#C0392B"
